@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Tìm – Mua – Thuê – Đầu tư bất động sản cùng Hải | Hải BĐS</title>
-  <meta name="description" content="Web-App môi giới bất động sản uy tín cùng Hải tại Ninh Bình và khu vực lân cận. Mua nhà, thuê nhà, đất nền, biệt thự pháp lý minh bạch, tư vấn tận tâm 24/7.">
-  <meta name="keywords" content="bất động sản Ninh Bình, mua nhà Ninh Bình, thuê nhà Ninh Bình, đất bán Ninh Bình, môi giới bất động sản Hải">
+  <title>Hải BĐS – Mua bán, cho thuê nhà đất &amp; dự án tại Ninh Bình</title>
+  <meta name="description" content="Kênh thông tin mua bán, cho thuê nhà đất, dự án bất động sản, tin xác thực, công cụ tính lãi vay và phong thủy tại Ninh Bình – Hoa Lư cùng Hải BĐS.">
+  <meta name="keywords" content="bất động sản Ninh Bình, nhà đất bán Ninh Bình, nhà đất cho thuê Ninh Bình, dự án Ninh Bình, đất nền Hoa Lư, môi giới bất động sản Hải">
   <meta name="theme-color" content="#0F4C81">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="Tìm – Mua – Thuê – Đầu tư bất động sản cùng Hải">
-  <meta property="og:description" content="Kho tin bất động sản tuyển chọn: Căn hộ, Nhà phố, Biệt thự, Đất nền, Văn phòng. Pháp lý rõ ràng, hỗ trợ xem nhà nhanh.">
+  <meta property="og:title" content="Hải BĐS – Mua bán, cho thuê nhà đất &amp; dự án tại Ninh Bình">
+  <meta property="og:description" content="Kho tin bất động sản xác thực: Căn hộ, Nhà phố, Biệt thự, Đất nền, Văn phòng, Dự án. Có tính lãi vay, phong thủy &amp; tư vấn tận tâm.">
   <meta property="og:type" content="website">
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22H%E1%BA%A3i%20B%C4%90S%20-%20M%C3%B4i%20gi%E1%BB%9Bi%20B%E1%BA%A5t%20%C4%90%E1%BB%99ng%20S%E1%BA%A3n%22%2C%22short_name%22%3A%22H%E1%BA%A3i%20B%C4%90S%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FFFFFF%22%2C%22theme_color%22%3A%22%230F4C81%22%7D">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,13 +62,12 @@
       </button>
 
       <!-- Desktop Menu -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-charcoal" aria-label="Menu chính">
-        <button type="button" data-nav="home" onclick="navigate('home')" class="hover:text-brand transition whitespace-nowrap">Trang chủ</button>
-        <button type="button" data-nav="buy" onclick="openListingsPreset({ transaction: 'buy', type: '' })" class="hover:text-brand transition whitespace-nowrap">Mua nhà</button>
-        <button type="button" data-nav="rent" onclick="openListingsPreset({ transaction: 'rent', type: '' })" class="hover:text-brand transition whitespace-nowrap">Thuê nhà</button>
-        <button type="button" data-nav="land" onclick="openListingsPreset({ transaction: '', type: 'Đất' })" class="hover:text-brand transition whitespace-nowrap">Đất bán</button>
-        <button type="button" data-nav="post" onclick="navigate('post')" class="hover:text-brand transition whitespace-nowrap">Chủ nhà đăng tin</button>
-        <button type="button" data-nav="blog" onclick="navigate('blog')" class="hover:text-brand transition whitespace-nowrap">Blog</button>
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-charcoal" aria-label="Menu chính">
+        <button type="button" data-nav="buy" onclick="openListingsPreset({ transaction: 'buy', type: '' })" class="hover:text-brand transition whitespace-nowrap">Nhà đất bán</button>
+        <button type="button" data-nav="rent" onclick="openListingsPreset({ transaction: 'rent', type: '' })" class="hover:text-brand transition whitespace-nowrap">Nhà đất cho thuê</button>
+        <button type="button" data-nav="projects" onclick="navigate('projects')" class="hover:text-brand transition whitespace-nowrap">Dự án</button>
+        <button type="button" data-nav="blog" onclick="navigate('blog')" class="hover:text-brand transition whitespace-nowrap">Wiki BĐS</button>
+        <button type="button" data-nav="tools" onclick="openLoanModal()" class="hover:text-brand transition whitespace-nowrap">Tiện ích</button>
         <button type="button" data-nav="about" onclick="navigate('about')" class="hover:text-brand transition whitespace-nowrap">Về tôi</button>
       </nav>
 
@@ -78,9 +77,9 @@
           <i data-lucide="heart" class="w-5 h-5"></i>
           <span id="fav-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
         </button>
-        <button type="button" onclick="openPwaModal()" title="Cài đặt Web-App" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border border-brand/20 text-brand text-xs font-semibold hover:bg-brand-light transition whitespace-nowrap">
-          <i data-lucide="smartphone" class="w-4 h-4"></i>
-          <span>Cài App</span>
+        <button type="button" onclick="navigate('post')" class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-brand/25 text-brand text-xs font-semibold hover:bg-brand-light transition whitespace-nowrap">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Đăng tin</span>
         </button>
         <button type="button" onclick="openContactModal()" class="hidden md:flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-brand-dark shadow-sm transition whitespace-nowrap">
           <i data-lucide="message-square-plus" class="w-4 h-4"></i>
@@ -108,19 +107,25 @@
           <i data-lucide="home" class="w-4 h-4"></i> Trang chủ
         </button>
         <button type="button" onclick="openListingsPreset({ transaction: 'buy', type: '' }); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
-          <i data-lucide="key-round" class="w-4 h-4"></i> Mua nhà
+          <i data-lucide="key-round" class="w-4 h-4"></i> Nhà đất bán
         </button>
         <button type="button" onclick="openListingsPreset({ transaction: 'rent', type: '' }); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
-          <i data-lucide="building" class="w-4 h-4"></i> Thuê nhà
+          <i data-lucide="building" class="w-4 h-4"></i> Nhà đất cho thuê
         </button>
-        <button type="button" onclick="openListingsPreset({ transaction: '', type: 'Đất' }); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
-          <i data-lucide="map" class="w-4 h-4"></i> Đất bán
-        </button>
-        <button type="button" onclick="navigate('post'); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i> Chủ nhà đăng tin
+        <button type="button" onclick="navigate('projects'); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
+          <i data-lucide="landmark" class="w-4 h-4"></i> Dự án nổi bật
         </button>
         <button type="button" onclick="navigate('blog'); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
-          <i data-lucide="book-open" class="w-4 h-4"></i> Blog / Kiến thức BĐS
+          <i data-lucide="book-open" class="w-4 h-4"></i> Wiki BĐS / Kiến thức
+        </button>
+        <button type="button" onclick="openLoanModal(); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
+          <i data-lucide="calculator" class="w-4 h-4"></i> Tính lãi vay mua nhà
+        </button>
+        <button type="button" onclick="openFengShuiModal(); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
+          <i data-lucide="compass" class="w-4 h-4"></i> Xem hướng nhà &amp; phong thủy
+        </button>
+        <button type="button" onclick="navigate('post'); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> Đăng tin / Ký gửi
         </button>
         <button type="button" onclick="navigate('about'); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
           <i data-lucide="user-check" class="w-4 h-4"></i> Giới thiệu về tôi
@@ -171,14 +176,15 @@
       </div>
 
       <div>
-        <h3 class="font-semibold text-base text-wood mb-4">Liên kết nhanh</h3>
+        <h3 class="font-semibold text-base text-wood mb-4">Danh mục &amp; Tiện ích</h3>
         <ul class="space-y-2.5 text-sm text-blue-100/85">
-          <li><button type="button" onclick="navigate('home')" class="hover:text-white transition">Trang chủ</button></li>
-          <li><button type="button" onclick="openListingsPreset({ transaction: 'buy', type: '' })" class="hover:text-white transition">Nhà đất đang bán</button></li>
+          <li><button type="button" onclick="openListingsPreset({ transaction: 'buy', type: '' })" class="hover:text-white transition">Nhà đất bán</button></li>
           <li><button type="button" onclick="openListingsPreset({ transaction: 'rent', type: '' })" class="hover:text-white transition">Nhà đất cho thuê</button></li>
+          <li><button type="button" onclick="navigate('projects')" class="hover:text-white transition">Dự án bất động sản</button></li>
           <li><button type="button" onclick="navigate('post')" class="hover:text-white transition">Chủ nhà ký gửi tin</button></li>
-          <li><button type="button" onclick="navigate('blog')" class="hover:text-white transition">Kiến thức bất động sản</button></li>
-          <li><button type="button" onclick="navigate('about')" class="hover:text-white transition">Giới thiệu về Hải</button></li>
+          <li><button type="button" onclick="openLoanModal()" class="hover:text-white transition">Tính lãi suất vay mua nhà</button></li>
+          <li><button type="button" onclick="openFengShuiModal()" class="hover:text-white transition">Xem hướng nhà &amp; phong thủy</button></li>
+          <li><button type="button" onclick="navigate('blog')" class="hover:text-white transition">Wiki BĐS / Cẩm nang</button></li>
         </ul>
       </div>
 
@@ -192,6 +198,10 @@
           <li class="flex items-center gap-2.5">
             <i data-lucide="phone-call" class="w-4 h-4 text-wood shrink-0"></i>
             <span>Hotline / Zalo: 0987 942 914</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="clock" class="w-4 h-4 text-wood shrink-0"></i>
+            <span>Giờ làm việc: 07:30 – 21:00 (T2 – CN)</span>
           </li>
           <li class="flex items-center gap-2.5">
             <i data-lucide="globe" class="w-4 h-4 text-wood shrink-0"></i>
@@ -213,7 +223,7 @@
     <div class="border-t border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/80">
         <span>© 2026 Hải BĐS – Tìm • Mua • Thuê • Đầu tư bất động sản. Bản quyền đã được bảo hộ.</span>
-        <span>Thông tin mẫu phục vụ trình diễn Web-App (PWA)</span>
+        <span>Giá và tình trạng tin có thể thay đổi; vui lòng liên hệ để xác nhận trực tiếp.</span>
       </div>
     </div>
   </footer>
@@ -295,6 +305,36 @@
           <button type="button" onclick="closeContactModal()" class="px-6 py-2.5 rounded-xl bg-brand text-white text-sm font-semibold">Đóng</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- LOAN CALCULATOR MODAL (TÍNH LÃI SUẤT VAY MUA NHÀ) -->
+  <div id="loan-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeLoanModal()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-brand text-white px-6 py-4 flex items-center justify-between rounded-t-2xl">
+        <div>
+          <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="calculator" class="w-5 h-5"></i> Tính lãi suất vay mua nhà</h2>
+          <p class="text-xs text-blue-100">Ước tính nhanh khoản trả góp hàng tháng (tham khảo)</p>
+        </div>
+        <button type="button" onclick="closeLoanModal()" class="p-1.5 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="loan-modal-body" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- FENG SHUI / DIRECTION MODAL (XEM HƯỚNG NHÀ) -->
+  <div id="fengshui-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeFengShuiModal()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-wood-dark text-white px-6 py-4 flex items-center justify-between rounded-t-2xl">
+        <div>
+          <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="compass" class="w-5 h-5"></i> Xem hướng nhà &amp; Phong thủy</h2>
+          <p class="text-xs text-amber-100">Tra cứu cung mệnh &amp; hướng hợp theo năm sinh</p>
+        </div>
+        <button type="button" onclick="closeFengShuiModal()" class="p-1.5 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="fengshui-modal-body" class="p-6"></div>
     </div>
   </div>
 
