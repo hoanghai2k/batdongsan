@@ -1,0 +1,367 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Tìm – Mua – Thuê – Đầu tư bất động sản cùng Hải | Hải BĐS</title>
+  <meta name="description" content="Web-App môi giới bất động sản uy tín cùng Hải tại Ninh Bình và khu vực lân cận. Mua nhà, thuê nhà, đất nền, biệt thự pháp lý minh bạch, tư vấn tận tâm 24/7.">
+  <meta name="keywords" content="bất động sản Ninh Bình, mua nhà Ninh Bình, thuê nhà Ninh Bình, đất bán Ninh Bình, môi giới bất động sản Hải">
+  <meta name="theme-color" content="#0F4C81">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Tìm – Mua – Thuê – Đầu tư bất động sản cùng Hải">
+  <meta property="og:description" content="Kho tin bất động sản tuyển chọn: Căn hộ, Nhà phố, Biệt thự, Đất nền, Văn phòng. Pháp lý rõ ràng, hỗ trợ xem nhà nhanh.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22H%E1%BA%A3i%20B%C4%90S%20-%20M%C3%B4i%20gi%E1%BB%9Bi%20B%E1%BA%A5t%20%C4%90%E1%BB%99ng%20S%E1%BA%A3n%22%2C%22short_name%22%3A%22H%E1%BA%A3i%20B%C4%90S%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FFFFFF%22%2C%22theme_color%22%3A%22%230F4C81%22%7D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#0F4C81',
+              dark: '#0A355C',
+              light: '#EBF3FA',
+            },
+            wood: {
+              DEFAULT: '#C49A6C',
+              dark: '#A87C4F',
+              light: '#FBF6F0',
+            },
+            charcoal: '#333333',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- FIXED HEADER -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <button type="button" onclick="navigate('home')" class="flex items-center gap-2.5 shrink-0 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center shadow-sm group-hover:bg-brand-dark transition">
+          <i data-lucide="building-2" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-brand text-base tracking-tight">Hải BĐS</div>
+          <div class="text-[11px] font-medium text-wood-dark tracking-wide">Tư vấn thật • Giá trị thật</div>
+        </div>
+      </button>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-charcoal" aria-label="Menu chính">
+        <button type="button" data-nav="home" onclick="navigate('home')" class="hover:text-brand transition whitespace-nowrap">Trang chủ</button>
+        <button type="button" data-nav="buy" onclick="openListingsPreset({ transaction: 'buy', type: '' })" class="hover:text-brand transition whitespace-nowrap">Mua nhà</button>
+        <button type="button" data-nav="rent" onclick="openListingsPreset({ transaction: 'rent', type: '' })" class="hover:text-brand transition whitespace-nowrap">Thuê nhà</button>
+        <button type="button" data-nav="land" onclick="openListingsPreset({ transaction: '', type: 'Đất' })" class="hover:text-brand transition whitespace-nowrap">Đất bán</button>
+        <button type="button" data-nav="post" onclick="navigate('post')" class="hover:text-brand transition whitespace-nowrap">Chủ nhà đăng tin</button>
+        <button type="button" data-nav="blog" onclick="navigate('blog')" class="hover:text-brand transition whitespace-nowrap">Blog</button>
+        <button type="button" data-nav="about" onclick="navigate('about')" class="hover:text-brand transition whitespace-nowrap">Về tôi</button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openFavorites()" title="Tin đã lưu" class="relative p-2.5 rounded-xl hover:bg-brand-light text-charcoal hover:text-brand transition">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="fav-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button type="button" onclick="openPwaModal()" title="Cài đặt Web-App" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border border-brand/20 text-brand text-xs font-semibold hover:bg-brand-light transition whitespace-nowrap">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span>Cài App</span>
+        </button>
+        <button type="button" onclick="openContactModal()" class="hidden md:flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-brand-dark shadow-sm transition whitespace-nowrap">
+          <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+          <span>Để lại nhu cầu</span>
+        </button>
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Mở menu" class="lg:hidden p-2.5 rounded-xl hover:bg-gray-100 text-charcoal transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER MENU -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMobileMenu(false)" class="absolute inset-0 bg-black/45 backdrop-blur-[2px]"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-white shadow-2xl flex flex-col">
+      <div class="px-5 h-16 border-b border-gray-100 flex items-center justify-between">
+        <span class="font-bold text-brand text-base">Menu điều hướng</span>
+        <button type="button" onclick="toggleMobileMenu(false)" class="p-2 rounded-lg hover:bg-gray-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-4 flex-1 overflow-y-auto space-y-1 text-sm font-medium text-charcoal">
+        <button type="button" onclick="navigate('home'); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
+          <i data-lucide="home" class="w-4 h-4"></i> Trang chủ
+        </button>
+        <button type="button" onclick="openListingsPreset({ transaction: 'buy', type: '' }); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
+          <i data-lucide="key-round" class="w-4 h-4"></i> Mua nhà
+        </button>
+        <button type="button" onclick="openListingsPreset({ transaction: 'rent', type: '' }); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
+          <i data-lucide="building" class="w-4 h-4"></i> Thuê nhà
+        </button>
+        <button type="button" onclick="openListingsPreset({ transaction: '', type: 'Đất' }); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
+          <i data-lucide="map" class="w-4 h-4"></i> Đất bán
+        </button>
+        <button type="button" onclick="navigate('post'); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> Chủ nhà đăng tin
+        </button>
+        <button type="button" onclick="navigate('blog'); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
+          <i data-lucide="book-open" class="w-4 h-4"></i> Blog / Kiến thức BĐS
+        </button>
+        <button type="button" onclick="navigate('about'); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-light hover:text-brand text-left">
+          <i data-lucide="user-check" class="w-4 h-4"></i> Giới thiệu về tôi
+        </button>
+        <div class="pt-4 mt-4 border-t border-gray-100 space-y-2">
+          <button type="button" onclick="openFavorites(); toggleMobileMenu(false)" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-rose-50 text-rose-700 font-semibold">
+            <span class="flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4"></i> Tin đã lưu</span>
+            <span id="fav-badge-mobile" class="text-xs px-2 py-0.5 rounded-full bg-rose-500 text-white">0</span>
+          </button>
+          <button type="button" onclick="openContactModal(); toggleMobileMenu(false)" class="w-full py-3 rounded-xl bg-brand text-white font-semibold hover:bg-brand-dark">
+            Để lại nhu cầu tư vấn
+          </button>
+          <button type="button" onclick="openPwaModal(); toggleMobileMenu(false)" class="w-full py-2.5 rounded-xl border border-brand/30 text-brand font-semibold text-xs flex items-center justify-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i> Cài đặt ứng dụng về điện thoại
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="app-main" class="flex-1 pt-16"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0B2D4D] text-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-wood text-white flex items-center justify-center font-bold">
+            <i data-lucide="building-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-bold text-lg leading-tight">Hải BĐS</div>
+            <div class="text-xs text-blue-200">Môi giới Bất động sản chuyên nghiệp</div>
+          </div>
+        </div>
+        <p class="text-sm text-blue-100/85 leading-relaxed">
+          Chuyên tư vấn mua bán, cho thuê và đầu tư bất động sản pháp lý minh bạch tại Ninh Bình và khu vực lân cận. Đồng hành từ khâu khảo sát đến sang tên sổ đỏ.
+        </p>
+        <div class="flex items-center gap-2.5 pt-1">
+          <a href="tel:0987942914" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-wood text-xs font-medium transition flex items-center gap-1.5">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i> 0987 942 914
+          </a>
+          <button type="button" onclick="openZalo()" class="px-3 py-1.5 rounded-lg bg-[#0068FF] hover:bg-blue-600 text-xs font-medium transition">
+            Zalo
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-base text-wood mb-4">Liên kết nhanh</h3>
+        <ul class="space-y-2.5 text-sm text-blue-100/85">
+          <li><button type="button" onclick="navigate('home')" class="hover:text-white transition">Trang chủ</button></li>
+          <li><button type="button" onclick="openListingsPreset({ transaction: 'buy', type: '' })" class="hover:text-white transition">Nhà đất đang bán</button></li>
+          <li><button type="button" onclick="openListingsPreset({ transaction: 'rent', type: '' })" class="hover:text-white transition">Nhà đất cho thuê</button></li>
+          <li><button type="button" onclick="navigate('post')" class="hover:text-white transition">Chủ nhà ký gửi tin</button></li>
+          <li><button type="button" onclick="navigate('blog')" class="hover:text-white transition">Kiến thức bất động sản</button></li>
+          <li><button type="button" onclick="navigate('about')" class="hover:text-white transition">Giới thiệu về Hải</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-base text-wood mb-4">Thông tin liên hệ</h3>
+        <ul class="space-y-3 text-sm text-blue-100/85">
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-wood shrink-0 mt-0.5"></i>
+            <span>Phường Hoa Lư, TP. Ninh Bình, Tỉnh Ninh Bình</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="phone-call" class="w-4 h-4 text-wood shrink-0"></i>
+            <span>Hotline / Zalo: 0987 942 914</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="globe" class="w-4 h-4 text-wood shrink-0"></i>
+            <span>Facebook: fb.com/haibds.ninhbinh</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="award" class="w-4 h-4 text-wood shrink-0"></i>
+            <span>Fanpage: Bất Động Sản cùng Hải</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-base text-wood mb-4">Bản đồ khu vực</h3>
+        <div id="footer-map" class="w-full h-40 rounded-xl overflow-hidden border border-white/15 bg-slate-800"></div>
+        <p class="text-[11px] text-blue-200/80 mt-2">Tọa độ khu vực trung tâm Ninh Bình (20.2506, 105.9745)</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/80">
+        <span>© 2026 Hải BĐS – Tìm • Mua • Thuê • Đầu tư bất động sản. Bản quyền đã được bảo hộ.</span>
+        <span>Thông tin mẫu phục vụ trình diễn Web-App (PWA)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING FIXED ZALO & CALL BUTTONS (BOTTOM RIGHT) -->
+  <div class="fixed bottom-5 right-4 z-40 flex flex-col items-end gap-3">
+    <a href="tel:0987942914" title="Gọi ngay cho Hải" class="flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg transition transform hover:scale-105">
+      <i data-lucide="phone-call" class="w-5 h-5"></i>
+      <span class="hidden sm:inline text-xs font-bold tracking-wide">Gọi ngay</span>
+    </a>
+    <button type="button" onclick="openZalo()" title="Nhắn Zalo cho Hải" class="zalo-pulse flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#0068FF] hover:bg-blue-700 text-white shadow-lg transition transform hover:scale-105">
+      <span class="w-5 h-5 rounded-full bg-white text-[#0068FF] font-extrabold text-[11px] flex items-center justify-center">Z</span>
+      <span class="text-xs font-bold tracking-wide">Chat Zalo</span>
+    </button>
+  </div>
+
+  <!-- CONTACT / LEAD MODAL ("ĐỂ LẠI NHU CẦU") -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeContactModal()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-brand text-white px-6 py-4 flex items-center justify-between rounded-t-2xl">
+        <div>
+          <h2 class="text-lg font-bold">Để lại nhu cầu bất động sản</h2>
+          <p class="text-xs text-blue-100">Hải sẽ lọc danh sách phù hợp và gửi bạn trong 15 phút</p>
+        </div>
+        <button type="button" onclick="closeContactModal()" class="p-1.5 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <form id="lead-form" onsubmit="handleLeadSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Họ và tên *</label>
+              <input required name="name" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Số điện thoại / Zalo *</label>
+              <input required name="phone" type="tel" placeholder="09xx xxx xxx" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Nhu cầu *</label>
+              <select name="need" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+                <option value="Mua">Mua ở thực</option>
+                <option value="Thuê">Thuê nhà / văn phòng</option>
+                <option value="Đầu tư">Đầu tư sinh lời</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Khu vực quan tâm</label>
+              <input name="area" type="text" placeholder="Hoa Lư, Tam Điệp, Đông Thành..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Ngân sách dự kiến</label>
+            <select name="budget" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+              <option value="Dưới 1.5 tỷ">Dưới 1.5 tỷ / dưới 10 triệu/tháng</option>
+              <option value="1.5 - 3 tỷ">1.5 – 3 tỷ / 10 – 20 triệu/tháng</option>
+              <option value="3 - 6 tỷ">3 – 6 tỷ / 20 – 40 triệu/tháng</option>
+              <option value="Trên 6 tỷ">Trên 6 tỷ / trên 40 triệu/tháng</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Tin nhắn / Yêu cầu cụ thể</label>
+            <textarea name="message" rows="3" placeholder="Ví dụ: Cần nhà phố 2-3 tầng hướng Đông Nam, gần trường học..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-brand hover:bg-brand-dark text-white font-semibold text-sm shadow-md transition">
+            Gửi nhu cầu tư vấn miễn phí
+          </button>
+        </form>
+        <div id="lead-success" class="hidden text-center py-6 space-y-3">
+          <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-lg font-bold text-brand">Cảm ơn bạn đã để lại nhu cầu!</h3>
+          <p class="text-sm text-gray-600">Hải đã ghi nhận thông tin và sẽ liên hệ qua điện thoại / Zalo trong thời gian sớm nhất.</p>
+          <button type="button" onclick="closeContactModal()" class="px-6 py-2.5 rounded-xl bg-brand text-white text-sm font-semibold">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE FILTER POPUP MODAL -->
+  <div id="mobile-filter-modal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center">
+    <div onclick="closeMobileFilter()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="relative bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+        <h3 class="font-bold text-brand text-base flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Bộ lọc bất động sản</h3>
+        <button type="button" onclick="closeMobileFilter()" class="p-1.5 rounded-lg hover:bg-gray-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="mobile-filter-body" class="p-5 overflow-y-auto flex-1 space-y-4"></div>
+      <div class="p-4 border-t border-gray-100 grid grid-cols-2 gap-3">
+        <button type="button" onclick="resetFilters(); closeMobileFilter();" class="py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-charcoal">Xóa bộ lọc</button>
+        <button type="button" onclick="applyMobileFilters()" class="py-2.5 rounded-xl bg-brand text-white text-sm font-semibold">Áp dụng kết quả</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA INSTALL GUIDE MODAL -->
+  <div id="pwa-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closePwaModal()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-brand text-white flex items-center justify-center">
+            <i data-lucide="smartphone" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-brand">Cài đặt Hải BĐS (PWA)</h3>
+            <p class="text-xs text-gray-500">Mở nhanh như ứng dụng gốc trên điện thoại</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePwaModal()" class="p-1.5 rounded-lg hover:bg-gray-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-3 text-sm text-gray-600 bg-brand-light/60 p-4 rounded-xl">
+        <div><strong class="text-brand">Trên iPhone (Safari):</strong> Nhấn biểu tượng <em>Chia sẻ</em> (hộp có mũi tên lên) → chọn <em>Thêm vào màn hình chính</em>.</div>
+        <div><strong class="text-brand">Trên Android (Chrome):</strong> Nhấn dấu <em>⋮</em> góc phải → chọn <em>Cài đặt ứng dụng</em> hoặc <em>Thêm vào màn hình chính</em>.</div>
+      </div>
+      <button type="button" onclick="closePwaModal()" class="w-full py-2.5 rounded-xl bg-brand text-white font-semibold text-sm">Đã hiểu</button>
+    </div>
+  </div>
+
+  <!-- VIDEO TOUR PREVIEW MODAL -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeVideoModal()" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
+    <div class="relative bg-slate-900 rounded-2xl overflow-hidden max-w-2xl w-full shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 bg-slate-800 text-white">
+        <span class="text-sm font-semibold flex items-center gap-2"><i data-lucide="play-circle" class="w-4 h-4 text-wood"></i> Video tham quan thực tế</span>
+        <button type="button" onclick="closeVideoModal()" class="p-1 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="video-modal-content" class="relative aspect-video bg-black flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-text">Thông báo</span>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data-images.js"></script>
+  <script src="js/data-properties.js"></script>
+  <script src="js/data-content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
